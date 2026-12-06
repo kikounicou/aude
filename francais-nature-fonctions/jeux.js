@@ -14,6 +14,21 @@
     img.src = `video/${id}.jpg`;
   });
 
+  /* ---------- vitesse des capsules : « plus lentement » (la voix garde sa hauteur) ---------- */
+  document.querySelectorAll(".capsule").forEach((fig) => {
+    const v = $("video", fig); if (!v) return;
+    const bar = document.createElement("div");
+    bar.className = "vitesse"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Vitesse de la vidéo");
+    bar.innerHTML = `<span>Vitesse</span><button type="button" data-v="0.75">🐢 lente</button><button type="button" data-v="0.9">posée</button><button type="button" data-v="1" class="on">normale</button>`;
+    bar.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      v.defaultPlaybackRate = v.playbackRate = +b.dataset.v;
+      bar.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+    });
+    v.addEventListener("loadedmetadata", () => { const on = bar.querySelector(".on"); if (on) v.playbackRate = +on.dataset.v; });
+    fig.appendChild(bar);
+  });
+
   /* ---------- 1. L'interview ---------- */
   const iv = { n: 0, mode: "groupes", devine: false };
   const ivChoix = $("#iv-choix"), ivPhrase = $("#iv-phrase"), ivDial = $("#iv-dialogue");

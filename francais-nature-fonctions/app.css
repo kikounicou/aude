@@ -462,3 +462,10 @@ details.volet > .detective { padding: 0 10px 10px; }
 }
 
 .jeu-score:empty { display: none; }
+
+/* vitesse des capsules */
+.vitesse { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 4px 6px 4px; }
+.vitesse span { color: #d8d3e8; font-size: 14px; margin-right: 2px; }
+.vitesse button { border: 1.5px solid #4a4566; background: transparent; color: #fbf6ec; border-radius: 99px; padding: 6px 12px; font-weight: 700; font-size: 14px; min-height: 36px; }
+.vitesse button.on { background: var(--fluo); color: var(--encre); border-color: var(--fluo); }
+.capsule.absente .vitesse { display: none; }
