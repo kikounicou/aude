@@ -219,8 +219,8 @@
   function chFinir() {
     chArreter();
     const NF = window.NF, avant = parseInt(NF.memo.best.chrono, 10) || 0;
-    if (ch.pts > avant) { NF.memo.best.chrono = `${ch.pts} bonnes réponses en 1 min`; NF.garder(); }
-    corps.innerHTML = `<div class="fin-score"><b>${ch.pts}</b><span>bonnes réponses sur ${ch.faites} en 60 secondes${ch.pts > avant && avant ? " : nouveau record ! 🏆" : ""}</span></div>
+    if (ch.pts > avant) { NF.memo.best.chrono = `${ch.pts} bonne${ch.pts > 1 ? "s" : ""} réponse${ch.pts > 1 ? "s" : ""} en 1 min`; NF.garder(); }
+    corps.innerHTML = `<div class="fin-score"><b>${ch.pts}</b><span>bonne${ch.pts > 1 ? "s" : ""} réponse${ch.pts > 1 ? "s" : ""} sur ${ch.faites} en 60 secondes${ch.pts > avant && avant ? " : nouveau record ! 🏆" : ""}</span></div>
       <div class="btns" style="justify-content:center"><button class="btn" type="button" id="chr-encore">Encore une minute</button><button class="btn ghost" type="button" data-fermer>Fermer</button></div>`;
     NF.majModes();
   }
