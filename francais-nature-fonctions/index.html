@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Nature ou fonction ? — révision de français, 2e</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#declic"><i><b style="background:var(--nom)"></b><b style="background:var(--det)"></b><b style="background:var(--adj)"></b><b style="background:var(--encre)"></b></i><span>Nature ou fonction ?</span></a>
+    <nav class="nav">
+      <a href="#e1"><span class="pastille">1</span>Déclic</a>
+      <a href="#e2"><span class="pastille">2</span>Les mots</a>
+      <a href="#e3"><span class="pastille">3</span>Les groupes</a>
+      <a href="#e4"><span class="pastille">4</span>Les fonctions</a>
+      <a href="#entrainement" class="go">⚡ S’entraîner</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="declic" class="hero">
+  <div class="wrap">
+    <h1><span class="n">Nature</span> ou <span class="f">fonction</span> ?</h1>
+    <p class="sous">Deux questions à poser à chaque mot. Jamais mélangées.</p>
+    <div class="deux">
+      <div class="q2 nat">
+        <svg viewBox="0 0 92 92" aria-hidden="true"><rect x="4" y="16" width="84" height="60" rx="9" fill="#fff" stroke="#2f6bff" stroke-width="4"/><rect x="13" y="27" width="24" height="30" rx="4" fill="#2f6bff" opacity=".3"/><circle cx="25" cy="37" r="6" fill="#2f6bff"/><path d="M16 55c2-7 16-7 18 0" fill="#2f6bff"/><rect x="44" y="30" width="34" height="5" rx="2.5" fill="#2f6bff"/><rect x="44" y="42" width="26" height="5" rx="2.5" fill="#2f6bff" opacity=".5"/><rect x="44" y="54" width="30" height="5" rx="2.5" fill="#2f6bff" opacity=".5"/></svg>
+        <div><h3>La nature</h3><div class="grosse">« Qui es-tu ? »</div><p>Sa <b>carte d’identité</b>. Elle ne dépend pas de son poste.</p></div>
+      </div>
+      <div class="q2 fon">
+        <svg viewBox="0 0 92 92" aria-hidden="true"><path d="M30 10 L18 16 L4 32 L16 44 L24 36 L24 84 L68 84 L68 36 L76 44 L88 32 L74 16 L62 10 C58 18 34 18 30 10Z" fill="#ffe45c" stroke="#fbf6ec" stroke-width="3" stroke-linejoin="round"/><text x="46" y="68" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="26" fill="#1d1b2f">GS</text></svg>
+        <div><h3>La fonction</h3><div class="grosse">« Que fais-tu ici ? »</div><p>Son <b>poste dans l’équipe</b>. Il change selon la phrase.</p></div>
+      </div>
+    </div>
+    <div class="parcours">
+      <a href="#e1" data-fam="fct"><b>1</b><span>Le déclic</span></a>
+      <a href="#e2" data-fam="nom"><b>2</b><span>Qui es-tu ? Les mots</span></a>
+      <a href="#e3" data-fam="prep"><b>3</b><span>Qui es-tu ? Les groupes</span></a>
+      <a href="#e4" data-fam="fct"><b>4</b><span>Que fais-tu ? Les fonctions</span></a>
+      <a href="#entrainement" class="jaune"><b>⚡</b><span>Contrôle blanc</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ÉTAPE 1 ===================== -->
+<section id="e1">
+  <div class="wrap">
+    <span class="kicker">Étape 1 · le déclic</span>
+    <h2 class="verdict">Interviewe la phrase</h2>
+    <figure class="capsule" data-capsule="fr-declic">
+      <video controls preload="none" playsinline poster="video/fr-declic.jpg" src="video/fr-declic.mp4"></video>
+      <figcaption><b>▶ Regarde d’abord</b> · Qui es-tu ? Que fais-tu ? · 1 min 28</figcaption>
+    </figure>
+    <div class="interview carte" id="interview">
+      <div class="iv-tete">
+        <div class="seg" id="iv-mode" role="group" aria-label="Interroger">
+          <button type="button" class="on" data-m="groupes">Les groupes</button>
+          <button type="button" data-m="mots">Chaque mot</button>
+        </div>
+        <button type="button" class="bascule" id="iv-devine" aria-pressed="false">🤔 Je devine d’abord</button>
+      </div>
+      <div class="iv-choix" id="iv-choix"></div>
+      <div class="iv-phrase" id="iv-phrase"></div>
+      <div class="iv-dialogue" id="iv-dialogue"><p class="iv-vide">👆 Touche un bloc de la phrase pour l’interviewer.</p></div>
+    </div>
+    <div class="jeu carte" id="tri">
+      <div class="jeu-tete"><h3>Teste-toi : nature ou fonction ?</h3><span class="jeu-score" id="tri-score"></span></div>
+      <p class="petit">Range chaque étiquette. Qui es-tu ? (nature) ou Que fais-tu ? (fonction)</p>
+      <div class="tri-scene">
+        <button type="button" class="tri-bac nat" data-r="n"><b>Qui es-tu ?</b><span>nature</span></button>
+        <div class="tri-carte" id="tri-carte" aria-live="polite"></div>
+        <button type="button" class="tri-bac fon" data-r="f"><b>Que fais-tu ?</b><span>fonction</span></button>
+      </div>
+      <p class="tri-retour" id="tri-retour"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ÉTAPE 2 ===================== -->
+<section id="e2">
+  <div class="wrap">
+    <span class="kicker">Étape 2 · qui es-tu ? les mots</span>
+    <h2 class="verdict">10 familles, un truc chacune</h2>
+    <figure class="capsule" data-capsule="fr-natures">
+      <video controls preload="none" playsinline poster="video/fr-natures.jpg" src="video/fr-natures.mp4"></video>
+      <figcaption><b>▶ Regarde d’abord</b> · Les 10 natures des mots · 1 min 47</figcaption>
+    </figure>
+    <div class="etagere-titre"><h3>Elles changent de forme</h3><span>touche une carte pour la retourner</span></div>
+    <div class="flips">
+        <button type="button" class="flip" id="c-nom" data-fam="nom" aria-pressed="false">
+          <span class="recto"><b>Le nom</b><i>un / le …</i></span>
+          <span class="verso"><b>Le nom</b><span class="regle">Il désigne un être, un objet, une idée, un sentiment.</span><span class="ex">un <u>tableau</u> · la <u>liberté</u> · <u>Paul</u> (nom propre : majuscule)</span></span>
+        </button>
+        <button type="button" class="flip" id="c-det" data-fam="det" aria-pressed="false">
+          <span class="recto"><b>Le déterminant</b><i>PORTIER</i></span>
+          <span class="verso"><b>Le déterminant</b><span class="regle">Toujours devant le nom. Un seul portier !</span><span class="ex"><u>le</u>, <u>un</u> · <u>mon</u> · <u>ce</u> · <u>quel</u> ! / ? · <u>quatre</u> · <u>plusieurs</u></span></span>
+        </button>
+        <button type="button" class="flip" id="c-adj" data-fam="adj" aria-pressed="false">
+          <span class="recto"><b>L’adjectif</b><i>étiquette</i></span>
+          <span class="verso"><b>L’adjectif</b><span class="regle">Il précise le nom et s’accorde avec lui.</span><span class="ex">un chien <u>féroce</u> · les <u>quatre</u> rennes (combien) · la <u>première</u> page (rang) · les <u>quelques</u> notes</span></span>
+        </button>
+        <button type="button" class="flip" id="c-pronom" data-fam="pro" aria-pressed="false">
+          <span class="recto"><b>Le pronom</b><i>à la place</i></span>
+          <span class="verso"><b>Le pronom</b><span class="regle">PRO-nom : il remplace un nom.</span><span class="ex"><u>Pierre</u> écoute → <u>Il</u> écoute · ceux-ci · je <u>le</u> garde</span></span>
+        </button>
+        <button type="button" class="flip" id="c-verbe" data-fam="verbe" aria-pressed="false">
+          <span class="recto"><b>Le verbe</b><i>hier / demain</i></span>
+          <span class="verso"><b>Le verbe</b><span class="regle">Action ou état. Il se conjugue.</span><span class="ex">nous <u>courons</u> (action) · ils <u>semblent</u> (état)</span></span>
+        </button>
+    </div>
+    <div class="etagere-titre"><h3>Elles ne changent jamais de forme</h3></div>
+    <div class="flips">
+        <button type="button" class="flip" id="c-adverbe" data-fam="adv" aria-pressed="false">
+          <span class="recto"><b>L’adverbe</b><i>+ nuance</i></span>
+          <span class="verso"><b>L’adverbe</b><span class="regle">Il ne change jamais de forme.</span><span class="ex"><u>très</u> · <u>souvent</u> · <u>bien</u> · <u>ici</u> · <u>peut-être</u> · ne… <u>jamais</u></span></span>
+        </button>
+        <button type="button" class="flip" id="c-prep" data-fam="prep" aria-pressed="false">
+          <span class="recto"><b>La préposition</b><i>mot-pont</i></span>
+          <span class="verso"><b>La préposition</b><span class="regle">Devant un groupe, elle fait le pont.</span><span class="ex">Adam part pour Anvers avec deux cents sous → à, dans, par, pour, en, vers, avec, de, sans, sous</span></span>
+        </button>
+        <button type="button" class="flip" id="c-coord" data-fam="conj" aria-pressed="false">
+          <span class="recto"><b>Conj. de coordination</b><i>Ornicar</i></span>
+          <span class="verso"><b>Conj. de coordination</b><span class="regle">Elle relie deux choses de même valeur.</span><span class="ex">Mais où est donc Ornicar ? → mais, ou, et, donc, or, ni, car</span></span>
+        </button>
+        <button type="button" class="flip" id="c-sub" data-fam="conj" aria-pressed="false">
+          <span class="recto"><b>Conj. de subordination</b><i>wagon</i></span>
+          <span class="verso"><b>Conj. de subordination</b><span class="regle">Elle accroche une subordonnée à la principale.</span><span class="ex"><u>quand</u> le chat est parti · que · lorsque · puisque · parce que</span></span>
+        </button>
+        <button type="button" class="flip" id="c-interj" data-fam="interj" aria-pressed="false">
+          <span class="recto"><b>L’interjection</b><i>Aïe !</i></span>
+          <span class="verso"><b>L’interjection</b><span class="regle">Un cri qui tient tout seul.</span><span class="ex">Oh ! · Aïe ! · Hein ? · Zut ! · Ouf !</span></span>
+        </button>
+    </div>
+
+    <h3 class="sous-titre">Les 6 pièges du prof</h3>
+    
+    <div class="grille g2">
+      <div class="piege" id="p-portier" data-fam="det">
+        <h3>1. Déterminant ou adjectif ?</h3>
+        <p class="question">Le nom n’a <b>qu’un seul portier</b>. Si la place est prise, le mot suivant n’est qu’un adjectif.</p>
+        <div class="portier">
+          <div class="porte-ligne"><span class="bloc chaise" data-fam="det">Quatre<small>dét. numéral</small></span><span class="bloc" data-fam="nom">rennes<small>nom</small></span><span class="fleche">refusent d’avancer.</span></div>
+          <div class="porte-ligne"><span class="bloc chaise" data-fam="det">Les<small>article</small></span><span class="bloc" data-fam="adj">quatre<small>adj. num. cardinal</small></span><span class="bloc" data-fam="nom">rennes<small>nom</small></span><span class="fleche">du père Noël…</span></div>
+          <div class="porte-ligne"><span class="bloc chaise" data-fam="det">Quelques<small>dét. indéfini</small></span><span class="bloc" data-fam="nom">notes<small>nom</small></span><span class="fleche">suffiront.</span></div>
+          <div class="porte-ligne"><span class="bloc chaise" data-fam="det">Les<small>article</small></span><span class="bloc" data-fam="adj">quelques<small>adj. indéfini</small></span><span class="bloc" data-fam="nom">notes<small>nom</small></span><span class="fleche">prises…</span></div>
+        </div>
+        <p class="legende">Ce sont les exemples de ta farde : tu y as entouré « Les ».</p>
+      </div>
+      <div class="piege" id="p-ordinal" data-fam="adj">
+        <h3>2. Cardinal ou ordinal ?</h3>
+        <p class="question">Combien ? ou quelle place ?</p>
+        <div class="vs">
+          <div><span class="gros">4</span><br><b>Cardinal = combien</b><br>les <u>quatre</u> rennes</div>
+          <div><span class="gros">1<sup>re</sup></span><br><b>ORdinal = il ORdonne, il ORganise</b><br>la <u>première</u> page</div>
+        </div>
+        <p class="legende">Le truc « ordonne / organise » est celui que tu as écrit dans ta farde.</p>
+      </div>
+      <div class="piege" id="p-quel" data-fam="det">
+        <h3>3. Quel : exclamatif ou interrogatif ?</h3>
+        <p class="question">Regarde la ponctuation à la fin de la phrase.</p>
+        <div class="vs">
+          <div><span class="gros">!</span><br><b>exclamatif</b><br><u>Quel</u> beau cadeau !</div>
+          <div><span class="gros">?</span><br><b>interrogatif</b><br><u>Quel</u> livre préfères-tu ?</div>
+        </div>
+      </div>
+      <div class="piege" id="p-le" data-fam="pro">
+        <h3>4. « le » : déterminant ou pronom ?</h3>
+        <p class="question">Regarde ce qui vient après : un nom (même avec un adjectif entre) ou un verbe ?</p>
+        <div class="vs">
+          <div><b>Devant un nom</b><br>→ déterminant article<br><u>le</u> chien</div>
+          <div><b>Devant un verbe</b><br>→ pronom personnel<br>je <u>le</u> caresse</div>
+        </div>
+        <p class="legende">Pareil pour « ce film » (déterminant) / « ceux-ci » (pronom, aucun nom après). Et « des, du » devant un nom = déterminants (je ramasse des feuilles) ; « en » devant un verbe = pronom (il en écoute).</p>
+      </div>
+      <div class="piege" id="p-conj" data-fam="conj">
+        <h3>5. Coordination ou subordination ?</h3>
+        <div class="vs2">
+          <figure>
+            <svg viewBox="0 0 320 170" role="img" aria-label="Une balance droite : Patrick et Bob, deux plateaux de même valeur reliés par et.">
+              <g font-family="Instrument Sans, sans-serif" font-weight="700">
+                <line x1="30" y1="78" x2="290" y2="78" stroke="#56607a" stroke-width="6" stroke-linecap="round"/>
+                <polygon points="160,80 140,145 180,145" fill="#56607a"/>
+                <rect x="110" y="143" width="100" height="12" rx="5" fill="#56607a"/>
+                <circle cx="160" cy="78" r="26" fill="#e6e9f0" stroke="#56607a" stroke-width="4"/><text x="160" y="87" text-anchor="middle" fill="#1d1b2f" font-size="24">et</text>
+                <rect x="14" y="28" width="116" height="42" rx="10" fill="#fff" stroke="#2f6bff" stroke-width="3"/><text x="72" y="56" text-anchor="middle" fill="#1d1b2f" font-size="22">Patrick</text>
+                <rect x="190" y="28" width="116" height="42" rx="10" fill="#fff" stroke="#2f6bff" stroke-width="3"/><text x="248" y="56" text-anchor="middle" fill="#1d1b2f" font-size="22">Bob</text>
+              </g>
+            </svg>
+            <figcaption><b>Coordination</b> : même valeur, la balance reste droite.</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 320 170" role="img" aria-label="Un train : la locomotive principale « les souris dansent » tire le wagon subordonné « le chat est parti », accroché par quand.">
+              <g font-family="Instrument Sans, sans-serif" font-weight="700">
+                <rect x="6" y="30" width="150" height="90" rx="12" fill="#1d1b2f"/>
+                <text x="81" y="58" text-anchor="middle" fill="#fbf6ec" font-size="13" letter-spacing="1">PRINCIPALE</text>
+                <text x="81" y="84" text-anchor="middle" fill="#ffe45c" font-size="17">les souris</text>
+                <text x="81" y="105" text-anchor="middle" fill="#ffe45c" font-size="17">dansent</text>
+                <circle cx="36" cy="132" r="13" fill="#56607a"/><circle cx="126" cy="132" r="13" fill="#56607a"/>
+                <line x1="156" y1="76" x2="180" y2="76" stroke="#56607a" stroke-width="6"/>
+                <rect x="150" y="58" width="56" height="36" rx="8" fill="#e6e9f0" stroke="#56607a" stroke-width="2.5"/><text x="178" y="82" text-anchor="middle" fill="#1d1b2f" font-size="15">quand</text>
+                <rect x="210" y="34" width="104" height="82" rx="12" fill="#fff" stroke="#1d1b2f" stroke-width="3" stroke-dasharray="7 5"/>
+                <text x="262" y="56" text-anchor="middle" fill="#56607a" font-size="11" letter-spacing=".5">SUBORDONNÉE</text>
+                <text x="262" y="80" text-anchor="middle" fill="#1d1b2f" font-size="16">le chat</text>
+                <text x="262" y="100" text-anchor="middle" fill="#1d1b2f" font-size="16">est parti</text>
+                <circle cx="234" cy="128" r="11" fill="#56607a"/><circle cx="290" cy="128" r="11" fill="#56607a"/>
+              </g>
+            </svg>
+            <figcaption><b>Subordination</b> : un wagon accroché ; seul, il ne roule pas.</figcaption>
+          </figure>
+        </div>
+        <div class="vs">
+          <div><b>Ornicar</b> : mais, ou, et, donc, or, ni, car → coordination</div>
+          <div><b>Un « QU »</b> : que, quand, lorsque, puisque… → subordination</div>
+        </div>
+      </div>
+      <div class="piege" id="p-prep" data-fam="prep">
+        <h3>6. Préposition ou conjonction de subordination ?</h3>
+        <p class="question">Regarde ce qui vient après.</p>
+        <div class="vs">
+          <div><b>Un nom, un pronom ou un infinitif</b><br>→ préposition<br><u>après</u> le repas · <u>avant de</u> partir</div>
+          <div><b>Une phrase avec un verbe conjugué</b><br>→ conjonction de subordination<br><u>quand</u> le chat est parti</div>
+        </div>
+      </div>
+    </div>
+  
+
+    <div class="jeu carte" id="colorie">
+      <div class="jeu-tete"><h3>Teste-toi : colorie la phrase</h3><span class="jeu-score" id="col-score"></span></div>
+      <p class="petit">Choisis une couleur, puis touche les mots de cette famille.</p>
+      <div class="palette" id="col-palette"></div>
+      <div class="col-phrase" id="col-phrase"></div>
+      <p class="col-retour" id="col-retour"></p>
+      <div class="btns"><button type="button" class="btn ghost petit" id="col-autre">Une autre phrase →</button><button type="button" class="btn petit" data-ouvrir="mots">10 questions : nature d’un mot</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ÉTAPE 3 ===================== -->
+<section id="e3">
+  <div class="wrap">
+    <span class="kicker">Étape 3 · qui es-tu ? les groupes</span>
+    <h2 class="verdict">Un groupe porte le nom de son chef</h2>
+    <figure class="capsule" data-capsule="fr-groupes">
+      <video controls preload="none" playsinline poster="video/fr-groupes.jpg" src="video/fr-groupes.mp4"></video>
+      <figcaption><b>▶ Regarde d’abord</b> · La nature d’un groupe · 1 min 14</figcaption>
+    </figure>
+    <p class="petit">🤔 Devine la nature de chaque groupe, puis touche-le pour vérifier.</p>
+    
+    <div class="chef-lignes">
+      <button type="button" class="chef cache-rep" data-fam="nom"><span class="ph">La plus belle <b>avenue</b> de la ville</span><span class="fl">chef : un nom →</span><span class="et nat" data-fam="nom">groupe nominal (GN)</span></button>
+      <button type="button" class="chef cache-rep" data-fam="nom"><span class="ph"><i>À</i> la <b>côte</b> belge</span><span class="fl">mot-pont + nom →</span><span class="et nat" data-fam="prep">groupe nominal prépositionnel (GNP)</span></button>
+      <button type="button" class="chef cache-rep" data-fam="verbe"><span class="ph"><i>Avant de</i> <b>partir</b> pour la mer</span><span class="fl">mot-pont + infinitif →</span><span class="et nat" data-fam="verbe">groupe infinitif prépositionnel (GIP)</span></button>
+      <button type="button" class="chef cache-rep" data-fam="pro"><span class="ph"><i>par</i> les <b>siens</b></span><span class="fl">mot-pont + pronom →</span><span class="et nat" data-fam="pro">groupe pronominal prépositionnel (GPP)</span></button>
+      <button type="button" class="chef cache-rep" data-fam="adj"><span class="ph"><b>Fier</b> de son résultat</span><span class="fl">chef : un adjectif →</span><span class="et nat" data-fam="adj">groupe adjectival</span></button>
+      <button type="button" class="chef cache-rep" data-fam="prop"><span class="ph">Que tu <em>rentres</em> tard</span><span class="fl">que + verbe conjugué →</span><span class="et nat" data-fam="prop">proposition</span></button>
+    </div>
+    <div class="regle-p">
+      <div><b>1. Trouve le chef</b>nom, adjectif, infinitif, pronom ?</div>
+      <div><b>2. Un P à la fin</b>= une Préposition au début : GN → GNP, GI → GIP, GP → GPP.</div>
+      <div><b>3. Que, quand, quiconque… + verbe conjugué ?</b>→ proposition, même avec « par » ou « à » devant. (« la fille qui aimait » reste un GN.)</div>
+    </div>
+    <p class="legende">Un seul mot ? On donne sa nature à lui : <b>Bruxelles</b> = nom propre · <b>Ils</b> = pronom personnel · <b>Bavarder</b> = verbe à l’infinitif · <b>bien</b> = adverbe.</p>
+  
+    <div class="btns"><button type="button" class="btn" data-ouvrir="groupes">Teste-toi : 10 groupes</button></div>
+  </div>
+</section>
+
+<!-- ===================== ÉTAPE 4 ===================== -->
+<section id="e4">
+  <div class="wrap">
+    <span class="kicker">Étape 4 · que fais-tu ? les fonctions</span>
+    <h2 class="verdict">Deviens détective</h2>
+    <figure class="capsule" data-capsule="fr-fonctions">
+      <video controls preload="none" playsinline poster="video/fr-fonctions.jpg" src="video/fr-fonctions.mp4"></video>
+      <figcaption><b>▶ Regarde d’abord</b> · Le détective des fonctions · 1 min 42</figcaption>
+    </figure>
+    <div class="jeu carte detect" id="detect">
+      <div class="jeu-tete"><h3>🔍 Le détective, pas à pas</h3><span class="jeu-score" id="det-score"></span></div>
+      <p class="det-phrase" id="det-phrase"></p>
+      <ol class="det-echelle" id="det-echelle"></ol>
+      <div class="det-q" id="det-q"></div>
+      <div class="btns"><button type="button" class="btn ghost petit" id="det-autre">Une autre phrase →</button><button type="button" class="btn petit" data-ouvrir="fonctions">Teste-toi : 12 fonctions</button></div>
+    </div>
+    
+    <h3 class="sous-titre">Les 8 formules de ton cours</h3>
+    <div class="formules">
+      <div class="formule"><span class="l">a</span><div class="blocs"><span class="b s"><small>GS</small>Je</span><span class="plus">+</span><span class="b v"><small>verbe</small>marche.</span></div></div>
+      <div class="formule"><span class="l">b</span><div class="blocs"><span class="b s"><small>GS</small>Je</span><span class="plus">+</span><span class="b v"><small>verbe</small>ramasse</span><span class="plus">+</span><span class="b c"><small>CDV</small>des feuilles.</span></div></div>
+      <div class="formule"><span class="l">c</span><div class="blocs"><span class="b s"><small>GS</small>Les bandits</span><span class="plus">+</span><span class="b v"><small>verbe</small>pensent</span><span class="plus">+</span><span class="b c"><small>CIV</small>à se rendre.</span></div></div>
+      <div class="formule"><span class="l">d</span><div class="blocs"><span class="b s"><small>GS</small>Ces fleurs</span><span class="plus">+</span><span class="b v"><small>verbe d’état</small>sont</span><span class="plus">+</span><span class="b c"><small>attribut du sujet</small>superbes.</span></div></div>
+      <div class="formule"><span class="l">e</span><div class="blocs"><span class="b s"><small>GS</small>Michel</span><span class="plus">+</span><span class="b v"><small>verbe passif</small>est réveillé</span><span class="plus">+</span><span class="b c"><small>compl. du verbe passif</small>par un bruit épouvantable.</span></div></div>
+      <div class="formule"><span class="l">f</span><div class="blocs"><span class="b s"><small>il fantôme</small>Il</span><span class="plus">+</span><span class="b v"><small>verbe impersonnel</small>s’agit</span><span class="plus">+</span><span class="b c"><small>compl. du verbe impersonnel</small>de ta vie.</span></div></div>
+      <div class="formule"><span class="l">g</span><div class="blocs"><span class="b v"><small>présentatif</small>Voilà</span><span class="plus">+</span><span class="b c"><small>compl. du présentatif</small>le professeur !</span></div></div>
+      <div class="formule"><span class="l">h</span><div class="blocs"><span class="b s"><small>GS</small>Il</span><span class="plus">+</span><span class="b v"><small>verbe</small>nourrit</span><span class="b">les poules</span><span class="plus">+</span><span class="b cc"><small>compl. circonstanciel</small>le matin.</span></div></div>
+    </div>
+
+    <details class="volet"><summary>Les 9 questions du détective, en liste</summary>
+    <div class="detective">
+      <div class="etape"><div class="qq">Il complète <b>directement</b> un <b>nom</b>, un <b>adjectif</b> ou un <b>adverbe</b>, sans verbe entre les deux ?<small>un chien [féroce] · mon ami [Frédéric] · le journal [d’Anne Frank] · difficile [à vivre] · loin [de chez moi]</small></div><span class="rep"><a class="et fct" href="#fg">épithète, apposition, compl. du nom…</a></span></div>
+      <div class="etape"><div class="qq">Il vient juste après <b>voici, voilà, il y a, c’est</b> ?<small>Voilà [le professeur] !</small></div><span class="rep"><span class="et fct">complément du présentatif</span></span></div>
+      <div class="etape"><div class="qq">Il suit un <b>verbe impersonnel</b> : le « il » ne remplace personne (il faut, il s’agit, il suffit, il fait beau, il manque, il est interdit) ?<small>Il s’agit [de ta vie].</small></div><span class="rep"><span class="et fct">compl. du verbe impersonnel</span></span></div>
+      <div class="etape"><div class="qq">« <b>C’est … qui</b> » marche, ou il répond à « <b>Qui est-ce qui ? / Qu’est-ce qui ?</b> » + verbe ?<small>C’est [Bruxelles] qui est la capitale. · Qu’est-ce qui est mon passe-temps ? [Bavarder].</small></div><span class="rep"><span class="et fct">groupe sujet</span></span></div>
+      <div class="etape"><div class="qq">Le verbe est <b>passif</b> (est réveillé, sera félicité), le groupe commence par <b>par</b> ou <b>de</b>, et à l’actif il deviendrait sujet ?<small>Michel est réveillé [par un bruit épouvantable] → Un bruit épouvantable réveille Michel.</small></div><span class="rep"><span class="et fct">compl. du verbe passif</span></span></div>
+      <div class="etape"><div class="qq">Le verbe est <b>être ou un verbe copule</b> (le verbe fait « = ») ?<small>Ces fleurs sont [superbes] → elles LE sont.</small></div><span class="rep"><span class="et fct">attribut du sujet</span></span></div>
+      <div class="etape"><div class="qq">Le verbe se construit avec <b>« à » ou « de »</b> (vendre à quelqu’un, penser à…), ou c’est un pronom <b>lui, leur, y</b> (y = à cela) ?<small>Il vend un ordinateur [à Pierre] → il LUI vend. · Mon frère [y] pense souvent.</small></div><span class="rep"><span class="et fct">CIV</span></span></div>
+      <div class="etape"><div class="qq">Je peux le <b>déplacer ET le supprimer</b>, la phrase tient ?<small>[Le matin], il nourrit les poules. · Il nourrit les poules.</small></div><span class="rep"><span class="et fct">complément circonstanciel</span></span></div>
+      <div class="etape fin"><div class="qq">Sinon, il est collé au verbe, sans préposition :<small>J’aime [la vie] → je L’aime. Attention : « des, du » sont des déterminants : je ramasse [des feuilles] = CDV.</small></div><span class="rep"><span class="et fct">CDV</span></span></div>
+    </div>
+    </details>
+
+    <div class="carte passif" style="margin-top:16px">
+      <h3 style="font-size:20px">Le passif en une image (ta farde)</h3>
+      <svg viewBox="0 0 640 210" role="img" aria-label="Phrase active : Un bruit épouvantable (sujet) réveille Michel (CDV). Phrase passive : Michel (sujet) est réveillé par un bruit épouvantable (complément du verbe passif). Les deux groupes échangent leur place.">
+        <g font-family="Instrument Sans, sans-serif" font-weight="700">
+          <text x="632" y="22" text-anchor="end" font-size="13" fill="#5b556f">VOIX ACTIVE</text>
+          <rect x="8" y="30" width="200" height="40" rx="8" fill="#e9e6ff" stroke="#b9adff" stroke-width="2"/><text x="108" y="55" text-anchor="middle" font-size="15" fill="#1d1b2f">Un bruit épouvantable</text>
+          <text x="108" y="86" text-anchor="middle" font-size="12" fill="#5b556f">sujet</text>
+          <rect x="216" y="30" width="96" height="40" rx="8" fill="#ffe0e5" stroke="#f5a3b0" stroke-width="2"/><text x="264" y="55" text-anchor="middle" font-size="15" fill="#1d1b2f">réveille</text>
+          <rect x="320" y="30" width="90" height="40" rx="8" fill="#1d1b2f"/><text x="365" y="55" text-anchor="middle" font-size="15" fill="#fbf6ec">Michel.</text>
+          <text x="365" y="86" text-anchor="middle" font-size="12" fill="#5b556f">CDV</text>
+          <text x="632" y="132" text-anchor="end" font-size="13" fill="#5b556f">VOIX PASSIVE</text>
+          <rect x="8" y="140" width="90" height="40" rx="8" fill="#e9e6ff" stroke="#b9adff" stroke-width="2"/><text x="53" y="165" text-anchor="middle" font-size="15" fill="#1d1b2f">Michel</text>
+          <text x="53" y="198" text-anchor="middle" font-size="12" fill="#5b556f">sujet</text>
+          <rect x="106" y="140" width="130" height="40" rx="8" fill="#ffe0e5" stroke="#f5a3b0" stroke-width="2"/><text x="171" y="165" text-anchor="middle" font-size="15" fill="#1d1b2f">est réveillé</text>
+          <rect x="244" y="140" width="388" height="40" rx="8" fill="#1d1b2f"/><text x="438" y="165" text-anchor="middle" font-size="15" fill="#ffe45c">par un bruit épouvantable.</text>
+          <text x="438" y="198" text-anchor="middle" font-size="12" fill="#5b556f">complément du verbe passif</text>
+          <path d="M120 92 C 200 112, 380 112, 430 136" fill="none" stroke="#c98a00" stroke-width="3" marker-end="url(#fl)"/>
+          <path d="M365 92 C 330 112, 120 112, 60 136" fill="none" stroke="#2f6bff" stroke-width="3" marker-end="url(#fl2)"/>
+        </g>
+        <defs><marker id="fl" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#c98a00"/></marker><marker id="fl2" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#2f6bff"/></marker></defs>
+      </svg>
+      <p class="legende">Le sujet de l’active devient complément du verbe passif ; le CDV de l’active devient sujet. Il faut donc un verbe qui accepte un CDV (verbe transitif).</p>
+    </div>
+
+    <h3 style="font-size:24px;margin:24px 0 4px">Les 8 fiches (ouvre celle qui te pose problème)</h3>
+    <p class="petit">Dans chaque fiche : comment la reconnaître (ton cours) et ses natures possibles, en couleur. La preuve que nature et fonction sont deux choses différentes.</p>
+    <div class="fcartes">
+      <details class="fc" id="f-gs"><summary><span class="et fct">GS</span>Le groupe sujet</summary><div class="in">
+        <p>Il désigne la personne, l’animal, la chose ou le mot abstrait dont on dit une action ou une qualité.</p>
+        <ul><li>On peut le détacher avec « <b>c’est … qui</b> ».</li><li>Il <b>fait varier le verbe</b> en nombre et en genre.</li><li>« <b>Qui</b> » (êtres vivants) ou « <b>Qu’est-ce qui</b> » (choses) devant le verbe.</li><li>Phrase passive : le GS subit l’action. Phrase impersonnelle : le sujet « il » ne représente rien.</li></ul>
+        <div class="natures">
+          <div>Bruxelles est la capitale. <span class="et nat" data-fam="nom">nom propre</span></div>
+          <div>Les policiers ont circulé. <span class="et nat" data-fam="nom">GN</span></div>
+          <div>Ils sont très célèbres. <span class="et nat" data-fam="pro">pronom personnel</span></div>
+          <div>Bavarder est mon passe-temps. <span class="et nat" data-fam="verbe">verbe à l’infinitif</span></div>
+          <div>Que vous ayez des ennuis ne m’étonne pas. <span class="et nat" data-fam="prop">proposition</span></div>
+        </div></div></details>
+      <details class="fc" id="f-cdv"><summary><span class="et fct">CDV</span>Le complément direct du verbe</summary><div class="in">
+        <ul><li>Il <b>n’est pas mobile</b>.</li><li>Il <b>ne peut pas être supprimé</b> (sinon : changement de sens ou phrase qui ne va pas).</li><li>Jamais remplacé par un adjectif qualificatif.</li><li>Très souvent remplacé par un pronom : je <b>la</b> regarde.</li><li>Il ne s’accorde pas avec le verbe.</li></ul>
+        <div class="truc">Collé au verbe, sans petit mot entre les deux.</div>
+        <div class="natures">
+          <div>Je regarde Paul. <span class="et nat" data-fam="nom">nom propre</span></div>
+          <div>J’aime la vie. <span class="et nat" data-fam="nom">GN</span></div>
+          <div>Je vous remercie. <span class="et nat" data-fam="pro">pronom personnel</span></div>
+          <div>J’adore parler. <span class="et nat" data-fam="verbe">verbe à l’infinitif</span></div>
+          <div>Je veux que tu viennes à cette fête. <span class="et nat" data-fam="prop">proposition</span></div>
+        </div></div></details>
+      <details class="fc" id="f-civ"><summary><span class="et fct">CIV</span>Le complément indirect du verbe</summary><div class="in">
+        <ul><li>Il peut être remplacé par un pronom : mon frère <b>y</b> pense.</li><li>Il ne s’accorde pas avec le verbe.</li></ul>
+        <div class="truc">Accroché au verbe par un petit mot (à, de).</div>
+        <div class="natures">
+          <div>Il vend un ordinateur à Pierre. <span class="et nat" data-fam="prep">GNP</span></div>
+          <div>Il distribue des journaux à ses amis. <span class="et nat" data-fam="prep">GNP</span></div>
+          <div>Mon frère y pense souvent. <span class="et nat" data-fam="pro">pronom personnel</span></div>
+          <div>Les bandits pensent à se rendre. <span class="et nat" data-fam="verbe">GIP</span></div>
+          <div>Il tient à ce que tu participes au débat. <span class="et nat" data-fam="prop">proposition</span></div>
+        </div></div></details>
+      <details class="fc" id="f-attr"><summary><span class="et fct">attribut</span>L’attribut du sujet</summary><div class="in">
+        <p>Il donne une qualité au GS <b>par l’intermédiaire du verbe être</b> ou d’un <b>verbe copule</b> : paraître, sembler, rester, devenir, demeurer, avoir l’air, se faire…</p>
+        <ul><li>On le remplace par <b>le</b> ou <b>l’</b> : elles <b>le</b> sont.</li><li>Il est indispensable à la phrase.</li><li>Il s’accorde très souvent avec le sujet (pas forcément si c’est un nom).</li></ul>
+        <div class="truc">Le verbe fait « = » : ces fleurs = superbes.</div>
+        <div class="natures">
+          <div>Ces fleurs sont superbes. <span class="et nat" data-fam="adj">adjectif qualificatif</span></div>
+          <div>Mon père est dentiste. <span class="et nat" data-fam="nom">nom commun</span></div>
+          <div>Jules Verne reste mon écrivain préféré. <span class="et nat" data-fam="nom">GN</span></div>
+          <div>Ce lion a l’air de bonne composition. <span class="et nat" data-fam="prep">GNP</span></div>
+          <div>Les animaux le deviennent. <span class="et nat" data-fam="pro">pronom personnel</span></div>
+          <div>Cette revue est bien. <span class="et nat" data-fam="adv">adverbe de manière</span></div>
+          <div>L’opinion était que l’hiver serait rude. <span class="et nat" data-fam="prop">proposition</span></div>
+        </div></div></details>
+      <details class="fc" id="f-cvp"><summary><span class="et fct">compl. passif</span>Le complément du verbe passif</summary><div class="in">
+        <p>Il désigne <b>l’auteur de l’action</b> (on l’appelle aussi complément d’agent).</p>
+        <ul><li>À la voix active, il devient sujet.</li><li>Il représente l’être, l’animal, la chose ou l’idée qui fait l’action.</li><li>Il commence par <b>par</b> ou <b>de</b>, et se trouve après le verbe.</li><li>Il n’est pas toujours exprimé.</li></ul>
+        <div class="natures">
+          <div>Il sera félicité par Sarah. <span class="et nat" data-fam="prep">GNP</span></div>
+          <div>Jean fut étourdi par un terrible craquement. <span class="et nat" data-fam="prep">GNP</span></div>
+          <div>Il a été volé par les siens. <span class="et nat" data-fam="pro">GPP</span></div>
+          <div>Le gros lot sera remporté par quiconque achètera des billets. <span class="et nat" data-fam="prop">proposition</span></div>
+        </div></div></details>
+      <details class="fc" id="f-cvi"><summary><span class="et fct">compl. impersonnel</span>Le complément du verbe impersonnel</summary><div class="in">
+        <p>Un verbe impersonnel n’existe qu’à la 3<sup>e</sup> personne du singulier : il pleut, il faut, il s’agit. D’autres ont aussi une forme impersonnelle : il arrive que, il semble que.</p>
+        <div class="truc">Le « il » est un fantôme : ce qui suit le verbe est son complément.</div>
+        <div class="natures">
+          <div>Il fait un temps magnifique. <span class="et nat" data-fam="nom">GN</span></div>
+          <div>Il s’agit de ta vie. <span class="et nat" data-fam="prep">GNP</span></div>
+          <div>Il ne manque que toi. <span class="et nat" data-fam="pro">pronom personnel</span></div>
+          <div>Il suffit que tu lui dises la vérité. <span class="et nat" data-fam="prop">proposition</span></div>
+          <div>Il est interdit de prendre des photos. <span class="et nat" data-fam="verbe">GIP</span></div>
+        </div></div></details>
+      <details class="fc" id="f-cpres"><summary><span class="et fct">compl. présentatif</span>Le complément du présentatif</summary><div class="in">
+        <p>Un présentatif sert à présenter ou mettre en relief : <b>voici, voilà, il y a, c’est</b>.</p>
+        <div class="truc">Ce qui suit le présentatif est son complément.</div>
+        <div class="natures">
+          <div>Voilà le professeur ! <span class="et nat" data-fam="nom">GN</span></div>
+          <div>C’est à recommencer ! <span class="et nat" data-fam="verbe">GIP</span></div>
+          <div>Il y a ceux-ci ou ceux-là. <span class="et nat" data-fam="pro">pronoms démonstratifs</span></div>
+          <div>C’est que cela coûte cher. <span class="et nat" data-fam="prop">proposition</span></div>
+        </div></div></details>
+      <details class="fc" id="f-cc"><summary><span class="et fct">CC</span>Le complément circonstanciel</summary><div class="in">
+        <p>Aussi appelé complément de phrase. Il répond aux <b>deux</b> critères :</p>
+        <ul><li><b>Mobilité</b> : il peut changer de place. Il nourrit les poules le matin. → Le matin, il nourrit les poules.</li><li><b>Suppression</b> : on peut l’effacer sans changer vraiment le sens. → Il nourrit les poules.</li></ul>
+        <p>Sa place change la ponctuation et l’intonation : <i>Pour relever la sauce</i>, la ménagère utilise du poivre vert.</p>
+        <p class="petit">Les verbes comme aller, dormir, marcher (intransitifs) n’ont ni CDV ni CIV, mais peuvent avoir un CC.</p>
+      </div></details>
+    </div>
+  
+    <h3 class="sous-titre" id="fg">Les fonctions dans les groupes</h3>
+    
+    <div class="grille g3">
+      <div class="fg-col">
+        <h3>Dans le groupe nominal</h3>
+        <div class="fg-item"><b class="t">Épithète</b>Un adjectif ou un participe passé, seul, qui complète un nom.<br>le soldat <u>inconnu</u> · rose <u>afghane</u> · l’ami <u>retrouvé</u><div class="truc" style="--c:var(--encre);--cb:#fff6c9">Une étiquette sur le nom, sans passer par un verbe (liée = collée ; détachée = après une virgule).</div></div>
+        <div class="fg-item"><b class="t">Apposition</b>Un nom ou un GN qui représente la même personne ou la même chose.<br>Mon ami <u>Frédéric</u> · Mon amie, <u>Sophie Scholl</u><div class="truc" style="--c:var(--encre);--cb:#fff6c9">On peut mettre « = » : mon ami <span class="egal">=</span> Frédéric.</div></div>
+        <div class="fg-item"><b class="t">Complément du nom</b>Il complète un nom.<br>Le journal <u>d’Anne Frank</u> · Graine <u>de résistant</u> · Un tirailleur <u>en enfer</u> · La petite fille <u>qui aimait les pommes de terre</u></div>
+        <p class="petit"><b>Liée</b> = collée au nom · <b>détachée</b> = séparée par une virgule.</p>
+      </div>
+      <div class="fg-col">
+        <h3>Dans le groupe adjectival</h3>
+        <div class="fg-item"><b class="t">Complément de l’adjectif</b>Il complète un adjectif.<br>Inconnu <u>à cette adresse</u> · Difficile <u>à vivre</u></div>
+      </div>
+      <div class="fg-col">
+        <h3>Dans le groupe adverbial</h3>
+        <div class="fg-item"><b class="t">Complément de l’adverbe</b>Il complète un adverbe.<br>Loin <u>de chez moi</u></div>
+      </div>
+    </div>
+  
+  </div>
+</section>
+
+<!-- ===================== ENTRAÎNEMENT ===================== -->
+<section id="entrainement">
+  <div class="wrap">
+    <span class="kicker">⚡ S’entraîner</span>
+    <h2 class="verdict">Comme au contrôle</h2>
+    <div class="modes">
+      <button class="mode vedette" data-mode="blanc" type="button"><b>📝 Contrôle blanc</b><span>Un groupe entre crochets : sa nature, puis sa fonction. 10 groupes, 20 points.</span><span class="score" data-score="blanc"></span></button>
+      <button class="mode chrono-btn" data-mode="chrono" type="button"><b>⏱️ Chrono 60 secondes</b><span>Deux réponses, une seule bonne. Combien en 1 minute ?</span><span class="score" data-score="chrono"></span></button>
+      <button class="mode" data-mode="mots" type="button"><b>Nature d’un mot</b><span>10 questions</span><span class="score" data-score="mots"></span></button>
+      <button class="mode" data-mode="groupes" type="button"><b>Nature d’un groupe</b><span>10 questions</span><span class="score" data-score="groupes"></span></button>
+      <button class="mode" data-mode="fonctions" type="button"><b>Fonction</b><span>12 questions</span><span class="score" data-score="fonctions"></span></button>
+      <button class="mode" data-mode="erreurs" type="button" hidden><b>🔁 Refaire mes erreurs</b><span data-nb-erreurs></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FICHE-MÉMO ===================== -->
+<section id="memo">
+  <div class="wrap">
+    <span class="kicker">📋 La fiche-mémo</span>
+    <h2 class="verdict">Tous les trucs, avant de dormir</h2>
+    
+    <div class="tuiles">
+      <div class="tuile" style="--c:var(--encre)"><span class="num">1</span><b>Qui es-tu ? / Que fais-tu ?</b><span>Nature = ta carte d’identité. Fonction = ton poste dans la phrase.</span></div>
+      <div class="tuile" style="--c:var(--det)"><span class="num">2</span><b>Déterminant = le portier du nom</b><span>Toujours devant le nom, et un seul : le, mon, ce, quel, quatre, plusieurs.</span></div>
+      <div class="tuile" style="--c:var(--adj)"><span class="num">3</span><b>Place du portier prise ? → adjectif</b><span>Les <u>quatre</u> rennes, les <u>quelques</u> notes : « les » est déjà le portier.</span></div>
+      <div class="tuile" style="--c:var(--adj)"><span class="num">4</span><b>ORdinal = il ORdonne</b><span>Première, deuxième = le rang. Cardinal = combien (quatre).</span></div>
+      <div class="tuile" style="--c:var(--det)"><span class="num">5</span><b>Quel ! ou Quel ?</b><span>« ! » → exclamatif · « ? » → interrogatif. Regarde la fin de la phrase.</span></div>
+      <div class="tuile" style="--c:var(--pro)"><span class="num">6</span><b>PRO-nom = à la place du nom</b><span>Pierre → il. Et « le » devant un verbe est un pronom : je <u>le</u> garde.</span></div>
+      <div class="tuile" style="--c:var(--adv)"><span class="num">7</span><b>Adverbe = il ne change jamais de forme</b><span>Il ajoute une nuance : très, souvent, bien, ici, peut-être, ne…pas.</span></div>
+      <div class="tuile" style="--c:var(--prep)"><span class="num">8</span><b>Préposition = le mot-pont</b><span>« Adam part pour Anvers avec deux cents sous » : à, dans, par, pour, en, vers, avec, de, sans, sous.</span></div>
+      <div class="tuile" style="--c:var(--conj)"><span class="num">9</span><b>Coordination = Ornicar</b><span>« Mais où est donc Ornicar ? » : mais, ou, et, donc, or, ni, car.</span></div>
+      <div class="tuile" style="--c:var(--conj)"><span class="num">10</span><b>Subordination = elle traîne un « QU »</b><span>que, quand, lorsque, puisque, parce que… et derrière, un verbe conjugué.</span></div>
+      <div class="tuile" style="--c:var(--interj)"><span class="num">11</span><b>Interjection = un cri</b><span>Oh ! Aïe ! Zut ! Ouf ! Il tient tout seul.</span></div>
+      <div class="tuile" style="--c:var(--prop)"><span class="num">12</span><b>Un groupe porte le nom de son chef</b><span>P à la fin = préposition au début (GNP, GIP, GPP). Il démarre sur « que, quand… » + un verbe conjugué = proposition.</span></div>
+      <div class="tuile"><span class="num">13</span><b>Sujet : « C’est … qui »</b><span>Ou « Qui est-ce qui ? / Qu’est-ce qui ? » + verbe. Souvent, il fait varier le verbe : le chat dort / les chats dorment.</span></div>
+      <div class="tuile"><span class="num">14</span><b>Attribut : le verbe fait « = »</b><span>être, paraître, sembler, rester, devenir, demeurer, avoir l’air, se faire.</span></div>
+      <div class="tuile"><span class="num">15</span><b>Passif : « par » + celui qui agit</b><span>Michel est réveillé <u>par un bruit</u> → complément du verbe passif.</span></div>
+      <div class="tuile"><span class="num">16</span><b>« Il » fantôme · voici, voilà</b><span>Ce qui suit un verbe impersonnel ou un présentatif = son complément.</span></div>
+      <div class="tuile"><span class="num">17</span><b>CC : je le bouge ET je l’enlève</b><span>La phrase tient encore → complément circonstanciel.</span></div>
+      <div class="tuile"><span class="num">18</span><b>CDV collé · CIV par « à » ou « de »</b><span>Je regarde <u>Paul</u> (je LE regarde) · Il vend un ordinateur <u>à Pierre</u> (il LUI vend).</span></div>
+      <div class="tuile"><span class="num">19</span><b>Épithète = adjectif · apposition « = »</b><span>Un chien <u>féroce</u> · Mon ami = <u>Frédéric</u>.</span></div>
+    </div>
+  
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Révision de français, 2<sup>e</sup> secondaire : « Des natures et des fonctions ». Définitions et exemples : la farde (fiches-outils).
+    Les trucs (portier, mot-pont, Ornicar, wagon, détective…) aident à retenir ; en cas de doute, c’est ta farde qui a raison.
+    Rien n’est envoyé nulle part.
+  </div>
+</footer>
+
+<div class="quiz" id="quiz" hidden role="dialog" aria-modal="true" aria-labelledby="qz-titre">
+  <div class="quiz-in">
+    <div class="quiz-top"><span id="qz-titre"></span><span id="qz-prog"></span><button type="button" id="qz-fermer">Fermer ✕</button></div>
+    <div class="barre"><i id="qz-barre"></i></div>
+    <div id="qz-corps"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="jeux-data.js"></script>
+<script src="app.js"></script>
+<script src="jeux.js"></script>
+</body>
+</html>
